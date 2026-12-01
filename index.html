@@ -1853,9 +1853,9 @@
         .contact-desc { color: var(--text-secondary); margin-bottom: 60px; font-size: 1rem; position: relative; }
         .contact-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(5, 1fr);
             gap: 20px;
-            max-width: 900px;
+            max-width: 1040px;
             margin: 0 auto;
             position: relative;
         }
@@ -2211,6 +2211,7 @@
             .project-item:nth-child(even) { direction: ltr; }
             .skills-grid, .honors-grid { grid-template-columns: 1fr; }
             .contact-grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-item:last-child { grid-column: span 2; }
             .magic-rings { display: none; }
             nav { padding: 20px 30px; }
             .nav-links { display: none; }
@@ -2266,6 +2267,7 @@
             .intern-svg { width: 50px; height: 50px; }
             .contact { padding: 100px 20px; }
             .contact-grid { grid-template-columns: 1fr; }
+            .contact-item:last-child { grid-column: auto; }
             .skills-grid { grid-template-columns: 1fr; }
             .honors-grid { grid-template-columns: 1fr; }
             .fullscreen-menu { overflow-y: auto; }
@@ -3337,10 +3339,15 @@
                 <span class="contact-label">微信</span>
                 <span class="contact-value">jingzzmx_19</span>
             </div>
-            <a href="https://github.com/XIEYAYAY" target="_blank" class="contact-item">
+            <a href="https://github.com/XIEYAYAY" target="_blank" rel="noopener" class="contact-item">
                 <span class="contact-icon">🐙</span>
                 <span class="contact-label">GitHub</span>
                 <span class="contact-value">XIEYAYAY</span>
+            </a>
+            <a href="https://a9c8e30a85bb40e78eecd22762105de4.sg.agentos-app.run/" target="_blank" rel="noopener" class="contact-item">
+                <span class="contact-icon">✍️</span>
+                <span class="contact-label">My Blog</span>
+                <span class="contact-value">点击访问 →</span>
             </a>
         </div>
     </section>
