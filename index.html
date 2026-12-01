@@ -204,17 +204,37 @@
             position: relative;
             z-index: 2;
             display: flex;
+            align-items: center;
             width: 100%;
             height: 100%;
-            padding: 80px 60px;
+            padding: 96px clamp(40px, 5vw, 96px) 88px;
         }
         .menu-nav-section {
-            flex: 1;
+            flex: 0 0 50%;
+            min-width: 0;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding-right: 60px;
-            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding-right: 56px;
+            position: relative;
+        }
+        .menu-nav-section::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 58%;
+            background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.14) 30%, rgba(255, 255, 255, 0.14) 70%, transparent);
+        }
+        .menu-kicker {
+            font-size: 0.68rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            opacity: 0.5;
+            margin-bottom: 24px;
         }
         .menu-logo-top {
             position: absolute;
@@ -257,30 +277,35 @@
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 2px;
         }
         .fullscreen-nav li {
             position: relative;
         }
         .fullscreen-nav a {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+            line-height: 1.25;
             font-weight: 400;
             color: var(--text);
             text-decoration: none;
-            opacity: 0.7;
-            transition: all 0.4s ease;
+            opacity: 0.72;
+            transition: all 0.35s ease;
             display: flex;
-            align-items: baseline;
-            gap: 20px;
-            padding: 8px 0;
+            align-items: center;
+            gap: 18px;
+            padding: 11px 0;
         }
         .fullscreen-nav a .nav-num {
-            font-size: 0.9rem;
+            flex: 0 0 26px;
+            width: 26px;
+            font-size: 0.72rem;
             color: var(--accent);
             font-family: 'Inter', sans-serif;
-            letter-spacing: 2px;
-            opacity: 0.8;
+            letter-spacing: 1px;
+            font-variant-numeric: tabular-nums;
+            opacity: 0.7;
+            transition: opacity 0.35s ease;
         }
         .fullscreen-nav a .nav-text {
             position: relative;
@@ -297,7 +322,11 @@
         }
         .fullscreen-nav a:hover {
             opacity: 1;
-            padding-left: 20px;
+            padding-left: 12px;
+        }
+        .fullscreen-nav a:hover .nav-num,
+        .fullscreen-nav a.active .nav-num {
+            opacity: 1;
         }
         .fullscreen-nav a:hover .nav-text::after {
             width: 100%;
@@ -310,46 +339,49 @@
             opacity: 1;
         }
         .menu-info-section {
-            flex: 0.8;
+            flex: 0 0 396px;
+            width: 396px;
+            margin-left: auto;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding-left: 60px;
-            gap: 40px;
+            padding-left: 88px;
+            gap: 16px;
         }
         .menu-info-card {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.045);
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 18px;
+            padding: 24px 26px;
         }
         .menu-info-title {
             font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
+            font-size: 1rem;
             color: var(--accent);
-            margin-bottom: 16px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
         }
         .menu-info-text {
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             color: var(--text-secondary);
-            line-height: 1.8;
+            line-height: 1.85;
         }
         .menu-social {
             display: flex;
-            gap: 16px;
-            margin-top: 8px;
+            gap: 12px;
+            margin-top: 4px;
         }
         .menu-social a {
-            width: 44px;
-            height: 44px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.15);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
+            font-size: 1rem;
             text-decoration: none;
             transition: all 0.3s ease;
         }
@@ -360,11 +392,14 @@
         }
         .menu-footer {
             position: absolute;
-            bottom: 32px;
-            right: 40px;
-            font-size: 0.8rem;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.72rem;
             color: var(--text-muted);
             letter-spacing: 2px;
+            opacity: 0.55;
+            white-space: nowrap;
             z-index: 3;
         }
 
@@ -2183,6 +2218,7 @@
             .about, .projects { padding: 80px 30px; }
             .menu-content { padding: 80px 32px 48px; }
             .menu-nav-section { padding-right: 32px; }
+            .menu-info-section { flex: 0 0 300px; width: 300px; padding-left: 40px; }
         }
         @media (max-width: 640px) {
             html, body { width: 100%; overflow-x: hidden; }
@@ -2235,18 +2271,26 @@
             .fullscreen-menu { overflow-y: auto; }
             .menu-content {
                 flex-direction: column;
+                align-items: stretch;
                 min-height: 100%;
                 height: auto;
-                padding: 92px 28px 48px;
-                gap: 36px;
+                padding: 92px 28px 108px;
+                gap: 32px;
             }
             .menu-nav-section {
                 padding-right: 0;
-                border-right: 0;
                 justify-content: flex-start;
             }
-            .menu-info-section { padding-left: 0; }
-            .fullscreen-nav a { font-size: clamp(2rem, 13vw, 4rem); }
+            .menu-nav-section::after { display: none; }
+            .menu-info-section {
+                flex: 0 0 auto;
+                width: 100%;
+                padding-left: 0;
+                gap: 14px;
+            }
+            .menu-kicker { margin-bottom: 16px; }
+            .fullscreen-nav a { font-size: clamp(1.75rem, 9vw, 2.6rem); padding: 9px 0; }
+            .menu-footer { display: none; }
             footer { padding: 40px 20px; }
             .music-player { bottom: 20px; right: 20px; }
             .music-btn { width: 48px; height: 48px; }
@@ -2502,6 +2546,7 @@
 
         <div class="menu-content">
             <div class="menu-nav-section">
+                <p class="menu-kicker">Navigation</p>
                 <ul class="fullscreen-nav">
                     <li><a href="#about" class="menu-link"><span class="nav-num">01</span><span class="nav-text">关于</span></a></li>
                     <li><a href="#skills" class="menu-link"><span class="nav-num">02</span><span class="nav-text">技能</span></a></li>
@@ -2513,6 +2558,7 @@
             </div>
 
             <div class="menu-info-section">
+                <p class="menu-kicker">Profile</p>
                 <div class="menu-info-card">
                     <h3 class="menu-info-title">关于我</h3>
                     <p class="menu-info-text">湘南学院计算机科学与技术专业在读，专注于 UE5 虚拟仿真开发。参与多个虚拟实验室项目，擅长蓝图编程、UI 设计与交互实现。</p>
@@ -2820,7 +2866,7 @@
                                 <div class="mt-detail-card">
                                     <div class="mt-detail-cover" style="background-image: url('dtstack-office.png'); background-size: cover; background-position: center;">
                                         <div class="mt-detail-cover-overlay"></div>
-                                        <div class="mt-detail-badge">实习中</div>
+                                        <div class="mt-detail-badge">实习结束</div>
                                         <img class="mt-detail-logo-img" src="logo-dtstack.png" alt="袋鼠云">
                                     </div>
                                     <div class="mt-detail-body">
