@@ -2220,6 +2220,14 @@
             .menu-content { padding: 80px 32px 48px; }
             .menu-nav-section { padding-right: 32px; }
             .menu-info-section { flex: 0 0 300px; width: 300px; padding-left: 40px; }
+            .evil-eye-canvas {
+                width: 240px;
+                height: 240px;
+                top: 40%;
+                right: 50%;
+                transform: translate(50%, -50%);
+                opacity: 0.45;
+            }
         }
         @media (max-width: 640px) {
             html, body { width: 100%; overflow-x: hidden; }
@@ -2234,7 +2242,6 @@
             .about, .projects { padding: 60px 20px; }
             .internship { padding: 80px 20px; }
             .section-header { margin-bottom: 44px; }
-            .section-header[style] { padding: 0 !important; }
             .section-eyebrow { letter-spacing: 2.5px; }
             .section-desc { font-size: 0.95rem; }
             .about-inner,
@@ -2266,8 +2273,19 @@
             .intern-date { flex-direction: row; width: auto; gap: 10px; }
             .intern-svg { width: 50px; height: 50px; }
             .contact { padding: 100px 20px; }
-            .contact-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; gap: 12px; }
             .contact-item:last-child { grid-column: auto; }
+            .contact-item {
+                flex-direction: row;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 14px;
+                padding: 16px 20px;
+                border-radius: 16px;
+            }
+            .contact-icon { font-size: 1.3rem; }
+            .contact-label { font-size: 0.68rem; letter-spacing: 1.5px; }
+            .contact-value { margin-left: auto; font-size: 0.82rem; text-align: right; }
             .skills-grid { grid-template-columns: 1fr; }
             .honors-grid { grid-template-columns: 1fr; }
             .fullscreen-menu { overflow-y: auto; }
@@ -2293,6 +2311,54 @@
             .menu-kicker { margin-bottom: 16px; }
             .fullscreen-nav a { font-size: clamp(1.75rem, 9vw, 2.6rem); padding: 9px 0; }
             .menu-footer { display: none; }
+
+            /* ---- 实习时间线：头部改两行，避免日期挤压标题 ---- */
+            .internship { padding: 70px 16px; }
+            .internship-timeline { padding-left: 30px; }
+            .timeline-line { left: 6px; }
+            .timeline-node { left: -31px; top: 22px; }
+            .timeline-header { flex-wrap: wrap; gap: 8px 12px; padding: 16px 18px; }
+            .timeline-main { flex: 1 1 auto; }
+            .timeline-info h4 { font-size: 1rem; }
+            .timeline-info span { font-size: 0.75rem; line-height: 1.5; display: block; }
+            .timeline-arrow { order: 2; width: 28px; height: 28px; }
+            .timeline-date { order: 3; flex: 0 0 100%; white-space: normal; font-size: 0.72rem; }
+            .timeline-item.active .timeline-body { max-height: 3000px; }
+
+            /* ---- 实习详情：卡片与流程图改为纵向堆叠 ---- */
+            .timeline-body .magic-transform,
+            .magic-transform { flex-direction: column; gap: 18px; padding: 0 16px 18px; margin: 0; }
+            .mt-detail-panel { flex: 1 1 auto; width: 100%; }
+            .mt-pipeline { flex-direction: column; width: 100%; max-width: none; gap: 16px; }
+            .mt-doc-track, .mt-result-track { align-items: stretch; width: 100%; }
+            .mt-doc-stream { width: 100%; height: 240px; }
+            .mt-doc-card { width: calc(100% - 20px); }
+            .mt-hub { width: 64px; height: 64px; margin: 0 auto; }
+            .mt-hub-glow { width: 130px; height: 130px; }
+            .mt-result-chips { width: 100%; height: auto; min-height: 96px; }
+
+            /* ---- 首屏：邪恶之眼缩小上移，避免压住副标题 ---- */
+            .evil-eye-canvas {
+                width: 200px;
+                height: 200px;
+                top: 38%;
+                right: 50%;
+                transform: translate(50%, -50%);
+                opacity: 0.5;
+            }
+
+            /* ---- 荣誉墙：标题恢复内边距，卡片适配窄屏 ---- */
+            .section-header[style] { padding: 0 20px !important; }
+            .honors-section { padding: 80px 0; }
+            .honors-gallery { height: 420px; }
+            .honor-card { width: 220px; margin-left: -110px; margin-top: -128px; }
+            .honor-card-img { height: 158px; }
+            .honor-card-content { padding: 15px; }
+            .honor-card-year { font-size: 0.68rem; margin-bottom: 5px; }
+            .honor-card-title { font-size: 0.92rem; margin-bottom: 4px; }
+            .honor-card-desc { font-size: 0.7rem; line-height: 1.45; }
+            .honors-hint { margin-top: 24px; font-size: 0.72rem; }
+
             footer { padding: 40px 20px; }
             .music-player { bottom: 20px; right: 20px; }
             .music-btn { width: 48px; height: 48px; }
@@ -2516,6 +2582,13 @@
             .honor-modal { padding: 18px; }
             .honor-modal-content, .honor-modal-image { max-width: 100%; max-height: 82vh; }
             .video-play-btn { width: 48px; height: 48px; font-size: 1.2rem; }
+        }
+        /* ===== 移动端补充（必须放在最后，覆盖前面的基础样式） ===== */
+        @media (max-width: 640px) {
+            .video-play-overlay { padding: 18px; }
+            .video-cover-copy { max-width: 100%; }
+            .video-cover-title { max-width: 100%; font-size: 1.05rem; }
+            .video-cover-subtitle { max-width: 100%; font-size: 0.72rem; white-space: normal; }
         }
     </style>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -4091,7 +4164,7 @@
         const track = document.getElementById('honorsTrack');
         const cards = document.querySelectorAll('.honor-card');
         const cardCount = cards.length;
-        const radius = 650;
+        const radius = window.innerWidth < 640 ? 720 : 650;
         let angle = 0;
         let targetAngle = 0;
         let isDragging = false;
